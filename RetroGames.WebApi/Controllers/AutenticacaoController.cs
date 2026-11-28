@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services;
 using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Extensions;
+using Microsoft.AspNetCore.Antiforgery;
 
 namespace RetroGames.WebApi.Controllers;
 
@@ -19,6 +20,31 @@ public class AutenticacaoController : ControllerBase
         IAutenticacaoService autenticacaoService)
     {
         _autenticacaoService = autenticacaoService;
+    }
+
+    [AllowAnonymous]
+    [HttpPost("cadastrar")]
+    public async Task<ActionResult<
+        RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>>>
+        CadastrarAsync([FromBody] CadastrarClienteRequestApiModel requisicao)
+    {
+        var usuario = await _autenticacaoService.CadastrarClienteAsync(
+            requisicao.Nome,
+            requisicao.Email,
+            requisicao.Senha);
+
+        var principal = usuario.ParaClaimsPrincipal();
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal);
+
+        return Ok(
+            new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>
+            {
+                ResponseCode = ResponseCodes.SUCESSO,
+                Data = MontarRespostaUsuario(principal),
+            });
     }
 
     [AllowAnonymous]
@@ -55,6 +81,31 @@ public class AutenticacaoController : ControllerBase
             {
                 ResponseCode = ResponseCodes.SUCESSO,
                 Data = MontarRespostaUsuario(principal),
+            });
+    }
+
+    [AllowAnonymous]
+    [HttpGet("csrf")]
+    public ActionResult<RetroGamesResponseApiModel<object?>> ObterTokenCsrf(
+        [FromServices] IAntiforgery antiforgery)
+    {
+        var tokens = antiforgery.GetAndStoreTokens(HttpContext);
+
+        Response.Cookies.Append(
+            "XSRF-TOKEN",
+            tokens.RequestToken!,
+            new CookieOptions
+            {
+                HttpOnly = false,
+                Secure = Request.IsHttps,
+                SameSite = SameSiteMode.Strict,
+            });
+
+        return Ok(
+            new RetroGamesResponseApiModel<object?>
+            {
+                ResponseCode = ResponseCodes.SUCESSO,
+                Data = null,
             });
     }
 

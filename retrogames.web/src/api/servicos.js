@@ -62,20 +62,55 @@ export const condicaoJogoApi = {
 }
 
 export const autenticacaoApi = {
+  async cadastrar(nome, email, senha) {
+    const resposta = await api.post('/Autenticacao/cadastrar', {
+      nome,
+      email,
+      senha,
+    })
+
+    await api.get('/Autenticacao/csrf')
+
+    return resposta.data.data
+  },
+
   async entrar(email, senha) {
+    await api.get('/Autenticacao/csrf')
+
     const resposta = await api.post('/Autenticacao/login', {
       email,
       senha,
     })
+
+    await api.get('/Autenticacao/csrf')
+
     return resposta.data.data
   },
 
   async sair() {
     await api.post('/Autenticacao/logout')
+    await api.get('/Autenticacao/csrf')
   },
 
   async usuarioAtual() {
     const resposta = await api.get('/Autenticacao/eu')
+    return resposta.data.data
+  },
+}
+
+export const pedidoApi = {
+  async criar(itens) {
+    const resposta = await api.post('/Pedido', {
+      itens: itens.map((item) => ({
+        idJogo: item.id,
+        quantidade: item.quantidade,
+      })),
+    })
+
+    return resposta.data.data
+  },
+  async meus() {
+    const resposta = await api.get('/Pedido/meus')
     return resposta.data.data
   },
 }

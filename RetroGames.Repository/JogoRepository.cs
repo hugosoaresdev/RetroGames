@@ -279,6 +279,27 @@ public class JogoRepository : RepositoryBase, IJogoRepository
     }
 
 
+    public async Task<bool> BaixarEstoqueAsync(int id, int quantidade)
+    {
+        const string sql = @"
+            UPDATE tb_jogo
+            SET qt_estoque = qt_estoque - @quantidade
+            WHERE co_seq_jogo = @id
+              AND qt_estoque >= @quantidade;
+        ";
+
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+
+        AdicionarParametro(comando, "@id", id);
+        AdicionarParametro(comando, "@quantidade", quantidade);
+
+        var registrosAlterados = await comando.ExecuteNonQueryAsync();
+
+        return registrosAlterados > 0;
+    }
+
+
     public async Task DesativarAsync(int id)
     {
         const string sql = @"

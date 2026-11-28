@@ -50,6 +50,16 @@ function AutenticacaoProvider({ children }) {
     return usuarioAutenticado
   }
 
+  async function cadastrar(nome, email, senha) {
+    const usuarioCadastrado = await autenticacaoApi.cadastrar(
+      nome,
+      email,
+      senha,
+    )
+    setUsuario(usuarioCadastrado)
+    return usuarioCadastrado
+  }
+
   async function sair() {
     await autenticacaoApi.sair()
     setUsuario(null)
@@ -61,6 +71,7 @@ function AutenticacaoProvider({ children }) {
     estaAutenticado: usuario !== null,
     ehAdministrador: usuario?.perfil === 'Administrador',
     entrar,
+    cadastrar,
     sair,
   }
 

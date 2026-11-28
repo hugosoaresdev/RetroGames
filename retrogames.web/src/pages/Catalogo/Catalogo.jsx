@@ -117,7 +117,30 @@ function Catalogo() {
 
   return (
     <section>
-      <h1>Catálogo</h1>
+            <header className="catalogo-hero">
+        <div className="catalogo-hero-texto">
+          <p className="catalogo-hero-selo">PRESS START · ARCADE CLÁSSICO</p>
+          <h1>Sua casa para os clássicos</h1>
+          <p className="catalogo-hero-descricao">
+            Encontre os jogos que marcaram gerações e escolha sua próxima
+            aventura.
+          </p>
+        <div className="catalogo-hero-referencias" aria-label="Referências aos jogos clássicos">
+          <span>🍄 VIDA EXTRA</span>
+          <span>🪙 MOEDAS</span>
+          <span>⭐ SUPER ESTRELA</span>
+        </div>
+          <a className="btn btn-primary" href="#filtros-catalogo">
+            Explorar catálogo
+          </a>
+        </div>
+
+        <div className="catalogo-hero-pixel" aria-hidden="true">
+          <span className="catalogo-hero-coin">★</span>
+          <span className="catalogo-hero-label">1UP</span>
+          <span className="catalogo-hero-bloco">?</span>
+        </div>
+      </header>
 
       {erroFiltros && (
         <MensagemErro
@@ -128,7 +151,7 @@ function Catalogo() {
         />
       )}
 
-      <form onSubmit={aoBuscar}>
+      <form id="filtros-catalogo" onSubmit={aoBuscar}>
         <div className="row g-3 align-items-end mb-4">
           <div className="col-12 col-md-5">
             <label className="form-label" htmlFor="busca">

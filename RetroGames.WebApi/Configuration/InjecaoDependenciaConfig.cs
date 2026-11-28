@@ -21,6 +21,9 @@ public static class InjecaoDependenciaConfig
         services.AddScoped<ICondicaoJogoRepository, CondicaoJogoRepository>();
         services.AddScoped<IRepositorySet, RepositorySet>();
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        services.AddScoped<IPedidoRepository, PedidoRepository>();
+        services.AddScoped<IItemPedidoRepository, ItemPedidoRepository>();
+        services.AddScoped<ISituacaoPedidoRepository, SituacaoPedidoRepository>();
 
         return services;
     }
@@ -30,6 +33,7 @@ public static class InjecaoDependenciaConfig
     {
         services.AddScoped<IPlataformaService, PlataformaService>();
         services.AddScoped<IJogoService, JogoService>();
+        services.AddScoped<IPedidoService, PedidoService>();
         services.AddScoped<IGeneroService, GeneroService>();
         services.AddScoped<ICondicaoJogoService, CondicaoJogoService>();
         

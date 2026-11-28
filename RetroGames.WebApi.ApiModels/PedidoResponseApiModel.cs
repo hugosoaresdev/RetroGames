@@ -1,0 +1,10 @@
+namespace RetroGames.WebApi.ApiModels;
+
+public class PedidoResponseApiModel
+{
+    public int Id { get; set; }
+    public DateTime DataPedido { get; set; }
+    public decimal Total { get; set; }
+    public string Situacao { get; set; } = string.Empty;
+    public List<ItemPedidoResponseApiModel> Itens { get; set; } = new();
+}

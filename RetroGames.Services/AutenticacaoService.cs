@@ -40,6 +40,43 @@ public class AutenticacaoService : IAutenticacaoService
         return usuario;
     }
 
+        public async Task<Usuario> CadastrarClienteAsync(
+        string nome,
+        string email,
+        string senha)
+    {
+        var emailNormalizado = email.Trim();
+
+        if (await repositorio.Usuario.BuscarPorEmailAsync(emailNormalizado)
+            is not null)
+        {
+            throw new BusinessRuleException(
+                BusinessErrors.EMAIL_JA_CADASTRADO);
+        }
+
+        var usuario = new Usuario
+        {
+            Nome = nome.Trim(),
+            Email = emailNormalizado,
+            Ativo = true,
+            DataCadastro = DateTime.UtcNow,
+            IdPerfil = PerfilIds.Cliente
+        };
+
+        usuario.SenhaHash = passwordHasher.HashPassword(usuario, senha);
+
+        try
+        {
+            usuario.Id = await repositorio.Usuario.InserirAsync(usuario);
+            return usuario;
+        }
+        catch (RegistroDuplicadoException)
+        {
+            throw new BusinessRuleException(
+                BusinessErrors.EMAIL_JA_CADASTRADO);
+        }
+    }
+
     public async Task GarantirAdministradorInicialAsync(
         string email,
         string senha)

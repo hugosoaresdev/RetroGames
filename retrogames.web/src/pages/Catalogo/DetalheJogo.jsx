@@ -4,6 +4,7 @@ import { obterMensagemErro } from '../../api/erros'
 import { jogoApi } from '../../api/servicos'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado'
 import { formatarPreco } from '../../lib/formato'
+import { adicionarJogoAoCarrinho } from '../../lib/carrinho'
 
 function DetalheJogo() {
   const { id } = useParams()
@@ -11,6 +12,7 @@ function DetalheJogo() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [tentativa, setTentativa] = useState(0)
+  const [mensagemCarrinho, setMensagemCarrinho] = useState('')
 
   useEffect(() => {
     let cancelado = false
@@ -59,8 +61,20 @@ function DetalheJogo() {
     )
   }
 
+  function adicionarAoCarrinho() {
+    const adicionado = adicionarJogoAoCarrinho(jogo)
+
+    if (adicionado) {
+      setMensagemCarrinho('Jogo adicionado ao carrinho.')
+    } else if (jogo.quantidadeEstoque <= 0) {
+      setMensagemCarrinho('Este jogo está esgotado.')
+    } else {
+      setMensagemCarrinho('O limite de 10 unidades foi atingido.')
+    }
+  }
+
   return (
-    <article>
+    <article className="detalhe-jogo">
       <Link className="btn btn-link px-0" to="/">
         Voltar ao catálogo
       </Link>
@@ -97,6 +111,20 @@ function DetalheJogo() {
             : `${jogo.quantidadeEstoque} em estoque`}
         </dd>
       </dl>
+      {mensagemCarrinho && (
+        <p className="alert alert-info" role="status">
+          {mensagemCarrinho}
+        </p>
+      )}
+
+      <button
+        className="btn btn-primary"
+        type="button"
+        onClick={adicionarAoCarrinho}
+        disabled={jogo.quantidadeEstoque <= 0}
+      >
+        Adicionar ao carrinho
+      </button>
     </article>
   )
 }

@@ -15,7 +15,7 @@ function Layout() {
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <div className="container">
           <NavLink className="navbar-brand" to="/">
-            RetroGames
+            HoMario
           </NavLink>
 
           <button
@@ -54,6 +54,31 @@ function Layout() {
                         Olá, {usuario.nome}
                       </span>
                     </li>
+                    {usuario.perfil === 'Cliente' && (
+                      <>
+                        <li className="nav-item">
+                          <NavLink
+                            className={({ isActive }) =>
+                              `nav-link${isActive ? ' active' : ''}`
+                            }
+                            to="/carrinho"
+                          >
+                            Carrinho
+                          </NavLink>
+                        </li>
+
+                        <li className="nav-item">
+                          <NavLink
+                            className={({ isActive }) =>
+                              `nav-link${isActive ? ' active' : ''}`
+                            }
+                            to="/meus-pedidos"
+                          >
+                            Meus pedidos
+                          </NavLink>
+                        </li>
+                      </>
+                    )}
 
                     {ehAdministrador && (
                       <li className="nav-item dropdown">
@@ -118,7 +143,7 @@ function Layout() {
       </main>
 
       <footer className="border-top py-3 mt-4">
-        <div className="container text-center text-muted">RetroGames</div>
+        <div className="container text-center text-muted">HoMario</div>
       </footer>
     </>
   )

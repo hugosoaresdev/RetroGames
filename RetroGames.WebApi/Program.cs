@@ -22,9 +22,17 @@ builder.Services.AddAutenticacao();
 builder.Services.AddAutorizacao();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
+builder.Services.AddAntiforgery(opcoes =>
+{
+    opcoes.HeaderName = "X-CSRF-TOKEN";
+});
+
 builder.Services
-    .AddControllers(opcoes =>
-        opcoes.Filters.Add<FluentValidationFilter>())
+    .AddControllersWithViews(opcoes =>
+    {
+        opcoes.Filters.Add<FluentValidationFilter>();
+        opcoes.Filters.Add<AutoValidateAntiforgeryTokenAttribute>();
+    })
     .ConfigureApiBehaviorOptions(opcoes =>
     {
         opcoes.InvalidModelStateResponseFactory = contexto =>

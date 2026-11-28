@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
 import { obterMensagemErro } from '../../api/erros'
 import useAutenticacao from '../../hooks/useAutenticacao'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -85,6 +85,9 @@ function Login() {
             {carregando ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
+          <p className="mt-3">
+            Ainda não tem conta? <Link to="/cadastro">Cadastre-se</Link>
+          </p>
       </section>
     </div>
   )
